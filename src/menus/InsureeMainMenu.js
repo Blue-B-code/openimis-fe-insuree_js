@@ -5,6 +5,8 @@ import { AssignmentInd, GroupAdd, People, Person } from "@material-ui/icons";
 import { formatMessage, MainMenuContribution, withModulesManager } from "@openimis/fe-core";
 import { DEFAULT, RIGHT_FAMILY, RIGHT_FAMILY_ADD, RIGHT_INSUREE } from "../constants";
 
+// Ajoutez cette constante au début du fichier avec les autres constantes
+const HIDE_INSUREES_MENU = true; // Mettez à false pour réactiver l'option
 const INSUREE_MAIN_MENU_CONTRIBUTION_KEY = "insuree.MainMenu";
 const WORKER_MAIN_MENU_CONTRIBUTION_KEY = "worker.MainMenu";
 
@@ -62,7 +64,7 @@ class InsureeMainMenu extends Component {
         id: "insuree.familiesOrGroups", 
       });
     }
-    if (rights.includes(RIGHT_INSUREE)) {
+    if (rights.includes(RIGHT_INSUREE) && !HIDE_INSUREES_MENU) {
       entries.push({
         text: formatMessage(this.props.intl, "insuree", "menu.insurees"),
         icon: <Person />,
